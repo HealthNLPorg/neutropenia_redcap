@@ -4,3 +4,5 @@ from neutropenia_redcap.redcap.forms.germline.sds.targets.specific import (
 
 FourthAlleleTargets = TargetCollection(targets=frozenset({}))
 FourthProteinTargets = TargetCollection(targets=frozenset({}))
+FourthAlleleSecondGeneTargets = TargetCollection(targets=frozenset({}))
+FourthProteinSecondGeneTargets = TargetCollection(targets=frozenset({}))
