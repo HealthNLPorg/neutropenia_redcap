@@ -91,6 +91,10 @@ class SomaticForm(REDCapForm):
     def _to_row(
         self, variants: Sequence[SomaticVariant], variants_are_non_empty: bool
     ) -> Iterable[str | bool | None]:
+        if SomaticVariant.total_variant_attrs is None:
+            raise ValueError(
+                "SomaticVariant.total_variant_attrs is None - should be a non-negative integer"
+            )
         # patient_id
         yield self.mrn
         # redcap_repeat_instrument

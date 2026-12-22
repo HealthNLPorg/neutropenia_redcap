@@ -1,5 +1,4 @@
 from collections.abc import Iterable
-from dataclasses import dataclass
 
 from neutropenia_redcap.utils.iter import up_to_n
 
@@ -15,9 +14,12 @@ MINIMUM_SDS_ALLELES = 1
 MAXIMUM_SDS_ALLELES = 2
 
 
-@dataclass(eq=True, frozen=True)
 class SDSGermlineGeneMention(GermlineGeneMention):
     def to_row_fragment(self, blank: bool = False) -> Iterable[str | bool | None]:
+        if GermlineVariant.total_variant_attrs is None:
+            raise ValueError(
+                "GermlineVariant.total_variant_attrs is None - should be a non-negative integer"
+            )
         if blank:
             yield from SDSGermlineGeneMention.blank_row_fragment()
         # sum_germ_gene_{germline_index}
@@ -39,6 +41,10 @@ class SDSGermlineGeneMention(GermlineGeneMention):
     def blank_row_fragment() -> Iterable[None]:
         yield None
         yield None
+        if GermlineVariant.total_variant_attrs is None:
+            raise ValueError(
+                "GermlineVariant.total_variant_attrs is None - should be a non-negative integer"
+            )
         for _ in range(
             MINIMUM_SDS_GERMLINE_VARIANTS, MAXIMUM_SDS_GERMLINE_VARIANTS + 1
         ):

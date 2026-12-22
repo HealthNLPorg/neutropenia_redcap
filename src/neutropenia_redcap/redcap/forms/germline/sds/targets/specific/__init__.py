@@ -50,6 +50,8 @@ class TargetCollection:
         }
         match len(matches):
             case 0:
+                # FIXME - coordinate with Neutropenia team on what circumstances if any
+                # TargetNotFound.none_detected or TargetNotFound.unknown should be selected
                 return TargetNotFound.other.value
             case 1:
                 return next(iter(matches)).radio_button_value

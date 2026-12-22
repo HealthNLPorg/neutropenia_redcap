@@ -3,7 +3,6 @@ from collections.abc import Collection, Iterable
 from dataclasses import dataclass, field
 from datetime import date
 from operator import attrgetter, is_not_none
-from typing import ClassVar
 
 from more_itertools import partition
 
@@ -34,13 +33,11 @@ class GermlineVariant(Variant):
     specimen_collection_dates: Collection[date] = field(compare=False)
     sample_sources: Collection[str] = field(compare=False)
     # protein syntax, nucleotide syntax, variant type, comment
-    total_variant_attrs: ClassVar[int] = 4
+    total_variant_attrs = 4
     homozygous: bool | None = (
         None  # True for is homozygous, False for definitely isn't, None for unknown
     )
 
-    # "Some things are silly /and/ evil"
-    # Elroy Patashnik, Community S06E03
     def search_attrs(self, keyword: str, literal: bool = False) -> str | None:
         if literal:
 
@@ -76,6 +73,10 @@ class GermlineVariant(Variant):
     # Another weird thing is I can't find the field where the specimen collection date
     # would go
     def to_row_fragment(self, blank: bool = False) -> Iterable[str | bool | None]:
+        if GermlineVariant.total_variant_attrs is None:
+            raise ValueError(
+                "GermlineVariant.total_variant_attrs is None - should be non-negative integer"
+            )
         if blank:
             yield from GermlineVariant.blank_row_fragment(
                 total_variant_attrs=GermlineVariant.total_variant_attrs

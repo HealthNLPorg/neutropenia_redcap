@@ -1,5 +1,4 @@
-from collections.abc import Collection, Iterable, Sequence
-from dataclasses import dataclass
+from collections.abc import Iterable, Sequence
 from enum import StrEnum
 from itertools import chain
 
@@ -122,9 +121,7 @@ _SDS_GERMLINE_COLUMNS = chain(
 )
 
 
-@dataclass
 class SDSGermlineForm(GermlineForm):
-    gene_mentions: Collection[SDSGermlineGeneMention]
     schema = [(column_name, pl.String) for column_name in _SDS_GERMLINE_COLUMNS]
 
     def to_row(self) -> Iterable[str | bool | None]:

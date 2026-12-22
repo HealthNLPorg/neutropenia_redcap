@@ -1,5 +1,4 @@
-from collections.abc import Collection, Iterable, Sequence
-from dataclasses import dataclass
+from collections.abc import Iterable, Sequence
 from functools import partial
 from itertools import chain
 
@@ -61,9 +60,7 @@ _SCNIR_GERMLINE_COLUMNS = chain(
 )
 
 
-@dataclass
 class SCNIRGermlineForm(GermlineForm):
-    gene_mentions: Collection[SCNIRGermlineGeneMention]
     schema = [(column_name, pl.String) for column_name in _SCNIR_GERMLINE_COLUMNS]
 
     def to_row(self) -> Iterable[str | bool | None]:

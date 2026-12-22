@@ -29,6 +29,10 @@ class SomaticVariant(Variant):
 
     def to_row_fragment(self, blank: bool = False) -> Iterable[str | bool | None]:
         if blank:
+            if SomaticVariant.total_variant_attrs is None:
+                raise ValueError(
+                    "SomaticVariant.total_variant_attrs is None - should be an integer"
+                )
             yield from SomaticVariant.blank_row_fragment(
                 total_variant_attrs=SomaticVariant.total_variant_attrs
             )

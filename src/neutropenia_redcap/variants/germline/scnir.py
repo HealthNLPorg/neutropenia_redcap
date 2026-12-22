@@ -1,7 +1,7 @@
-from collections.abc import Collection, Iterable
-from dataclasses import dataclass, field
+from collections.abc import Iterable
 
 from neutropenia_redcap.utils.iter import up_to_n
+from neutropenia_redcap.variants.germline.generic import GermlineGeneMention
 
 from .generic import GermlineVariant
 
@@ -12,12 +12,12 @@ MINIMUM_SCNIR_GERMLINE_VARIANTS = 1
 MAXIMUM_SCNIR_GERMLINE_VARIANTS = 4
 
 
-@dataclass(eq=True, frozen=True)
-class SCNIRGermlineGeneMention:
-    gene: str
-    variants: Collection[GermlineVariant] = field(compare=False)
-
+class SCNIRGermlineGeneMention(GermlineGeneMention):
     def to_row_fragment(self, blank: bool = False) -> Iterable[str | bool | None]:
+        if GermlineVariant.total_variant_attrs is None:
+            raise ValueError(
+                "GermlineVariant.total_variant_attrs is None - should be a non-negative integer"
+            )
         if blank:
             yield from SCNIRGermlineGeneMention.blank_row_fragment()
         # sum_germ_gene_{germline_index}
@@ -37,6 +37,10 @@ class SCNIRGermlineGeneMention:
 
     @staticmethod
     def blank_row_fragment() -> Iterable[None]:
+        if GermlineVariant.total_variant_attrs is None:
+            raise ValueError(
+                "GermlineVariant.total_variant_attrs is None - should be a non-negative integer"
+            )
         yield None
         yield None
         for _ in range(
