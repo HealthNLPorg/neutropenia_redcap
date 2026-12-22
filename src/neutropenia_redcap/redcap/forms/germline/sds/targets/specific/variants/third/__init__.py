@@ -29,3 +29,8 @@ ThirdAlleleSecondGeneTargets = TargetCollection(targets=frozenset({}))
 
 
 ThirdProteinSecondGeneTargets = TargetCollection(targets=frozenset({}))
+
+ThirdAlleleThirdGeneTargets = TargetCollection(targets=frozenset({}))
+
+
+ThirdProteinThirdGeneTargets = TargetCollection(targets=frozenset({}))

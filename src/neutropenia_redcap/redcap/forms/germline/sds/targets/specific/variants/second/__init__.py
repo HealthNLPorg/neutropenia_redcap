@@ -352,3 +352,60 @@ SecondProteinSecondGeneTargets = TargetCollection(
         }
     )
 )
+
+SecondAlleleThirdGeneTargets = TargetCollection(
+    targets=frozenset(
+        {
+            Target(
+                radio_button_value=1, gene="TP53", attributes=frozenset({"c.151del"})
+            ),
+            Target(
+                radio_button_value=3, gene="TP53", attributes=frozenset({"c.534G>A"})
+            ),
+            Target(
+                radio_button_value=4, gene="TP53", attributes=frozenset({"c.537T>A"})
+            ),
+            Target(
+                radio_button_value=5, gene="TP53", attributes=frozenset({"c.673-2A>G"})
+            ),
+            Target(
+                radio_button_value=6, gene="TP53", attributes=frozenset({"c.743G>A"})
+            ),
+            Target(
+                radio_button_value=7, gene="TP53", attributes=frozenset({"c.773A>G"})
+            ),
+            Target(
+                radio_button_value=8, gene="TP53", attributes=frozenset({"c.785del"})
+            ),
+            Target(
+                radio_button_value=9, gene="TP53", attributes=frozenset({"c.814G>A"})
+            ),
+            Target(
+                radio_button_value=11, gene="TP53", attributes=frozenset({"c.1873C>T"})
+            ),
+        }
+    )
+)
+
+
+SecondProteinThirdGeneTargets = TargetCollection(
+    targets=frozenset(
+        {
+            Target(
+                radio_button_value=1, gene="TP53", attributes=frozenset({"p.Arg175His"})
+            ),
+            Target(
+                radio_button_value=3, gene="TP53", attributes=frozenset({"p.E258G"})
+            ),
+            Target(
+                radio_button_value=4, gene="TP53", attributes=frozenset({"p.E51Nfs*72"})
+            ),
+            Target(
+                radio_button_value=5, gene="TP53", attributes=frozenset({"p.H179Q"})
+            ),
+            Target(
+                radio_button_value=6, gene="TP53", attributes=frozenset({"p.R248Q"})
+            ),
+        }
+    )
+)
